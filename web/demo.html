@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圆桌对话系统 - 演示模式</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .demo-banner {
+            background: rgba(243, 156, 18, 0.9);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            margin-top: 40px;
+        }
+        
+        .demo-controls {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .demo-controls h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 5px;
+        }
+        
+        .demo-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-banner">演示模式 - 使用模拟数据</div>
+    
+    <div class="container">
+        <!-- 顶部信息栏 -->
+        <div class="top-bar">
+            <div class="system-title">圆桌对话系统 - 演示模式</div>
+            <div class="session-info">
+                <span id="session-id">会话ID: DEMO_SESSION</span>
+                <span id="turn-count">轮次: 0</span>
+            </div>
+        </div>
+        
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧控制面板 -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3>控制中心</h3>
+                    <div class="control-buttons">
+                        <button id="start-btn" class="btn primary">开始对话</button>
+                        <button id="stop-btn" class="btn danger" disabled>停止对话</button>
+                        <button id="refresh-btn" class="btn info">刷新数据</button>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>智能体列表</h3>
+                    <div id="agent-list" class="agent-list">
+                        <!-- 智能体列表将通过JavaScript动态生成 -->
+                        <div class="loading-placeholder">加载中...</div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>统计信息</h3>
+                    <div id="stats" class="stats">
+                        <div class="stat-item">
+                            <div class="stat-label">总轮次</div>
+                            <div id="total-turns" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">活跃智能体</div>
+                            <div id="active-agents" class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section demo-controls">
+                    <h3>演示控制</h3>
+                    <div class="demo-actions">
+                        <button id="add-message" class="btn primary">添加消息</button>
+                        <button id="change-emotion" class="btn info">改变情绪</button>
+                        <button id="reset-demo" class="btn danger">重置演示</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 中间圆桌区域 -->
+            <div class="roundtable-area">
+                <div class="roundtable">
+                    <!-- 圆桌背景 -->
+                    <div class="table-bg"></div>
+                    
+                    <!-- 智能体位置 -->
+                    <div id="agent-001" class="agent position-1">
+                        <div class="avatar-container">
+                            <img src="avatars/zhang.png" alt="张伟" class="avatar">
+                            <div class="avatar-placeholder">张伟</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">张伟</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-002" class="agent position-2">
+                        <div class="avatar-container">
+                            <img src="avatars/li.png" alt="李娜" class="avatar">
+                            <div class="avatar-placeholder">李娜</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">李娜</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-003" class="agent position-3">
+                        <div class="avatar-container">
+                            <img src="avatars/wang.png" alt="王强" class="avatar">
+                            <div class="avatar-placeholder">王强</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">王强</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-004" class="agent position-4">
+                        <div class="avatar-container">
+                            <img src="avatars/chen.png" alt="陈思" class="avatar">
+                            <div class="avatar-placeholder">陈思</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">陈思</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-005" class="agent position-5">
+                        <div class="avatar-container">
+                            <img src="avatars/zhao.png" alt="赵阳" class="avatar">
+                            <div class="avatar-placeholder">赵阳</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">赵阳</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="roundtable-info">
+                    <div class="info-text">演示模式 - 使用模拟数据</div>
+                </div>
+            </div>
+            
+            <!-- 右侧对话历史 -->
+            <div class="history-panel">
+                <div class="panel-header">
+                    <h3>对话历史</h3>
+                    <button id="clear-history" class="btn small">清空</button>
+                </div>
+                <div id="history-content" class="history-content">
+                    <div class="history-placeholder">等待对话开始...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部状态栏 -->
+        <div class="status-bar">
+            <div class="status-text">系统状态: 演示模式</div>
+            <div class="api-info">模拟API: http://localhost:8000/api</div>
+        </div>
+    </div>
+    
+    <script>
+        // 全局变量
+        let currentTurn = 0;
+        let isRunning = false;
+        let updateInterval = null;
+        
+        // 模拟数据
+        const mockMessages = [
+            { speaker_name: "李娜", message: "大家好！今天天气真不错，很适合聚会呢！" },
+            { speaker_name: "张伟", message: "确实，很久没有这样轻松的时光了。" },
+            { speaker_name: "王强", message: "哈哈，张伟你还是那么认真！今天就放松一下，不要想工作的事。" },
+            { speaker_name: "陈思", message: "我带了一些小点心，大家可以尝尝。" },
+            { speaker_name: "赵阳", message: "谢谢陈思！你总是这么贴心。" },
+            { speaker_name: "李娜", message: "对了，听说最近有个新的电影上映，大家有兴趣一起去看吗？" },
+            { speaker_name: "王强", message: "什么电影？是动作片还是喜剧？" },
+            { speaker_name: "张伟", message: "我最近工作太忙，没怎么关注新电影..." },
+            { speaker_name: "陈思", message: "我看了预告片，是一部科幻片，评价还不错。" },
+            { speaker_name: "赵阳", message: "科幻片我很感兴趣！什么时候去看？" }
+        ];
+        
+        // 智能体情绪状态
+        const agentEmotions = {
+            '001': 0, // 张伟
+            '002': 0, // 李娜
+            '003': 0, // 王强
+            '004': 0, // 陈思
+            '005': 0  // 赵阳
+        };
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeInterface();
+            bindEvents();
+        });
+        
+        // 绑定事件
+        function bindEvents() {
+            document.getElementById('start-btn').addEventListener('click', startConversation);
+            document.getElementById('stop-btn').addEventListener('click', stopConversation);
+            document.getElementById('refresh-btn').addEventListener('click', refreshData);
+            document.getElementById('clear-history').addEventListener('click', clearHistory);
+            
+            // 演示特定按钮
+            document.getElementById('add-message').addEventListener('click', addRandomMessage);
+            document.getElementById('change-emotion').addEventListener('click', changeRandomEmotion);
+            document.getElementById('reset-demo').addEventListener('click', resetDemo);
+        }
+        
+        // 初始化界面
+        function initializeInterface() {
+            // 初始化角色列表
+            initializeAgentList();
+            
+            // 显示占位符头像
+            document.querySelectorAll('.avatar-placeholder').forEach(placeholder => {
+                placeholder.style.display = 'flex';
+            });
+        }
+        
+        // 初始化角色列表
+        function initializeAgentList() {
+            const agentList = document.getElementById('agent-list');
+            agentList.innerHTML = '';
+            
+            const agentInfo = {
+                '001': { name: '张伟', avatar: 'zhang.png' },
+                '002': { name: '李娜', avatar: 'li.png' },
+                '003': { name: '王强', avatar: 'wang.png' },
+                '004': { name: '陈思', avatar: 'chen.png' },
+                '005': { name: '赵阳', avatar: 'zhao.png' }
+            };
+            
+            Object.entries(agentInfo).forEach(([id, info]) => {
+                const agentItem = document.createElement('div');
+                agentItem.className = 'agent-item';
+                agentItem.id = `agent-item-${id}`;
+                
+                agentItem.innerHTML = `
+                    <div class="agent-mini-avatar" style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #3498db, #2ecc71); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">
+                        ${info.name.charAt(0)}
+                    </div>
+                    <div>
+                        <div style="font-weight: bold;">${info.name}</div>
+                        <div style="font-size: 12px; color: #666;">情绪: <span class="emotion-text">中性</span></div>
+                    </div>
+                `;
+                
+                agentList.appendChild(agentItem);
+            });
+        }
+        
+        // 开始对话
+        function startConversation() {
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('stop-btn').disabled = false;
+            document.getElementById('start-btn').textContent = '对话进行中';
+            
+            isRunning = true;
+            
+            // 开始定期更新数据
+            startDataUpdate();
+            
+            showMessage('演示对话已开始！', 'success');
+        }
+        
+        // 停止对话
+        function stopConversation() {
+            document.getElementById('start-btn').disabled = false;
+            document.getElementById('stop-btn').disabled = true;
+            document.getElementById('start-btn').textContent = '开始对话';
+            
+            isRunning = false;
+            
+            // 停止数据更新
+            stopDataUpdate();
+            
+            showMessage('演示对话已停止', 'info');
+        }
+        
+        // 刷新数据
+        function refreshData() {
+            document.getElementById('refresh-btn').disabled = true;
+            document.getElementById('refresh-btn').textContent = '刷新中...';
+            
+            setTimeout(() => {
+                addRandomMessage();
+                
+                document.getElementById('refresh-btn').disabled = false;
+                document.getElementById('refresh-btn').textContent = '刷新数据';
+                
+                showMessage('数据已刷新', 'success');
+            }, 500);
+        }
+        
+        // 开始数据更新
+        function startDataUpdate() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+            }
+            
+            updateInterval = setInterval(() => {
+                if (isRunning) {
+                    addRandomMessage();
+                }
+            }, 5000); // 每5秒添加一条消息
+        }
+        
+        // 停止数据更新
+        function stopDataUpdate() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+                updateInterval = null;
+            }
+        }
+        
+        // 添加随机消息
+        function addRandomMessage() {
+            if (currentTurn >= mockMessages.length) {
+                currentTurn = 0; // 循环使用消息
+            }
+            
+            const turn = mockMessages[currentTurn];
+            currentTurn++;
+            
+            // 更新轮次计数
+            document.getElementById('turn-count').textContent = `轮次: ${currentTurn}`;
+            document.getElementById('total-turns').textContent = currentTurn;
+            
+            // 添加到历史记录
+            addToHistory(turn.speaker_name, turn.message);
+            
+            // 显示对话气泡
+            showSpeechBubble(turn.speaker_name, turn.message);
+            
+            // 随机改变情绪
+            if (Math.random() > 0.7) {
+                changeRandomEmotion();
+            }
+        }
+        
+        // 改变随机情绪
+        function changeRandomEmotion() {
+            const agentIds = Object.keys(agentEmotions);
+            const randomAgentId = agentIds[Math.floor(Math.random() * agentIds.length)];
+            const newEmotion = Math.floor(Math.random() * 7) - 3; // -3 到 3
+            
+            agentEmotions[randomAgentId] = newEmotion;
+            
+            // 更新情绪指示器
+            const emotionIndicator = document.querySelector(`#agent-${randomAgentId} .emotion-indicator`);
+            if (emotionIndicator) {
+                emotionIndicator.setAttribute('data-emotion', newEmotion);
+            }
+            
+            // 更新角色列表中的情绪文本
+            const agentItem = document.getElementById(`agent-item-${randomAgentId}`);
+            if (agentItem) {
+                const emotionText = agentItem.querySelector('.emotion-text');
+                if (emotionText) {
+                    emotionText.textContent = getEmotionText(newEmotion);
+                }
+            }
+            
+            // 更新活跃智能体数
+            updateActiveAgentsCount();
+        }
+        
+        // 更新活跃智能体数量
+        function updateActiveAgentsCount() {
+            const activeCount = Object.values(agentEmotions).filter(emotion => emotion !== 0).length;
+            document.getElementById('active-agents').textContent = activeCount;
+        }
+        
+        // 获取情绪文本描述
+        function getEmotionText(emotion) {
+            if (emotion <= -3) return '很沮丧';
+            if (emotion <= -1) return '不太好';
+            if (emotion === 0) return '中性';
+            if (emotion <= 2) return '还不错';
+            if (emotion >= 3) return '很开心';
+            return '中性';
+        }
+        
+        // 添加到历史记录
+        function addToHistory(speakerName, message) {
+            const historyContent = document.getElementById('history-content');
+            
+            // 清除占位符
+            const placeholder = historyContent.querySelector('.history-placeholder');
+            if (placeholder) {
+                historyContent.removeChild(placeholder);
+            }
+            
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            
+            const timestamp = new Date().toLocaleTimeString();
+            
+            historyItem.innerHTML = `
+                <div class="timestamp">${timestamp}</div>
+                <div class="speaker">${speakerName}:</div>
+                <div class="message">${message}</div>
+            `;
+            
+            historyContent.appendChild(historyItem);
+            
+            // 滚动到底部
+            historyContent.scrollTop = historyContent.scrollHeight;
+        }
+        
+        // 显示对话气泡
+        function showSpeechBubble(speakerName, message) {
+            // 找到对应的智能体
+            const agentId = Object.keys(agentEmotions).find(id => {
+                const agentInfo = {
+                    '001': '张伟',
+                    '002': '李娜',
+                    '003': '王强',
+                    '004': '陈思',
+                    '005': '赵阳'
+                };
+                return agentInfo[id] === speakerName;
+            });
+            
+            if (!agentId) return;
+            
+            const agent = document.getElementById(`agent-${agentId}`);
+            if (!agent) return;
+            
+            // 清除所有其他智能体的说话状态
+            document.querySelectorAll('.agent').forEach(a => {
+                a.classList.remove('speaking');
+                const bubble = a.querySelector('.speech-bubble');
+                if (bubble) {
+                    bubble.style.display = 'none';
+                }
+            });
+            
+            // 设置当前智能体为说话状态
+            agent.classList.add('speaking');
+            
+            // 显示对话气泡
+            const bubble = agent.querySelector('.speech-bubble');
+            const bubbleContent = agent.querySelector('.bubble-content');
+            
+            if (bubble && bubbleContent) {
+                bubbleContent.textContent = message;
+                bubble.style.display = 'block';
+                
+                // 3秒后隐藏气泡
+                setTimeout(() => {
+                    bubble.style.display = 'none';
+                    agent.classList.remove('speaking');
+                }, 3000);
+            }
+            
+            // 更新角色列表中的说话状态
+            document.querySelectorAll('.agent-item').forEach(item => {
+                item.classList.remove('speaking');
+            });
+            
+            const agentItem = document.getElementById(`agent-item-${agentId}`);
+            if (agentItem) {
+                agentItem.classList.add('speaking');
+                setTimeout(() => {
+                    agentItem.classList.remove('speaking');
+                }, 3000);
+            }
+        }
+        
+        // 清空历史
+        function clearHistory() {
+            const historyContent = document.getElementById('history-content');
+            historyContent.innerHTML = '<div class="history-placeholder">历史记录已清空</div>';
+        }
+        
+        // 重置演示
+        function resetDemo() {
+            stopDataUpdate();
+            clearHistory();
+            currentTurn = 0;
+            
+            // 重置情绪
+            Object.keys(agentEmotions).forEach(id => {
+                agentEmotions[id] = 0;
+                
+                const emotionIndicator = document.querySelector(`#agent-${id} .emotion-indicator`);
+                if (emotionIndicator) {
+                    emotionIndicator.setAttribute('data-emotion', 0);
+                }
+                
+                const agentItem = document.getElementById(`agent-item-${id}`);
+                if (agentItem) {
+                    const emotionText = agentItem.querySelector('.emotion-text');
+                    if (emotionText) {
+                        emotionText.textContent = '中性';
+                    }
+                }
+            });
+            
+            // 更新计数器
+            document.getElementById('turn-count').textContent = '轮次: 0';
+            document.getElementById('total-turns').textContent = '0';
+            document.getElementById('active-agents').textContent = '0';
+            
+            // 重置按钮状态
+            document.getElementById('start-btn').disabled = false;
+            document.getElementById('stop-btn').disabled = true;
+            document.getElementById('start-btn').textContent = '开始对话';
+            
+            isRunning = false;
+            
+            showMessage('演示已重置', 'info');
+        }
+        
+        // 显示消息提示
+        function showMessage(message, type = 'info') {
+            // 创建消息元素
+            const messageEl = document.createElement('div');
+            messageEl.className = `message-toast message-${type}`;
+            messageEl.textContent = message;
+            
+            // 添加样式
+            messageEl.style.cssText = `
+                position: fixed;
+                top: 60px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 6px;
+                color: white;
+                font-weight: bold;
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            // 根据类型设置背景色
+            switch (type) {
+                case 'success':
+                    messageEl.style.background = '#2ecc71';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#e74c3c';
+                    break;
+                case 'warning':
+                    messageEl.style.background = '#f39c12';
+                    break;
+                default:
+                    messageEl.style.background = '#3498db';
+            }
+            
+            document.body.appendChild(messageEl);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                messageEl.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    if (messageEl.parentNode) {
+                        messageEl.parentNode.removeChild(messageEl);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html> 

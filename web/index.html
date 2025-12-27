@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圆桌对话系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部信息栏 -->
+        <div class="top-bar">
+            <div class="system-title">圆桌对话系统</div>
+            <div class="session-info">
+                <span id="session-id">会话ID: 加载中...</span>
+                <span id="turn-count">轮次: 0</span>
+            </div>
+        </div>
+        
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧控制面板 -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3>控制中心</h3>
+                    <div class="control-buttons">
+                        <button id="start-btn" class="btn primary">开始对话</button>
+                        <button id="stop-btn" class="btn danger" disabled>停止对话</button>
+                        <button id="refresh-btn" class="btn info">刷新数据</button>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>智能体列表</h3>
+                    <div id="agent-list" class="agent-list">
+                        <!-- 智能体列表将通过JavaScript动态生成 -->
+                        <div class="loading-placeholder">加载中...</div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>统计信息</h3>
+                    <div id="stats" class="stats">
+                        <div class="stat-item">
+                            <div class="stat-label">总轮次</div>
+                            <div id="total-turns" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">活跃智能体</div>
+                            <div id="active-agents" class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 中间圆桌区域 -->
+            <div class="roundtable-area">
+                <div class="roundtable">
+                    <!-- 圆桌背景 -->
+                    <div class="table-bg"></div>
+                    
+                    <!-- 智能体位置 -->
+                    <div id="agent-001" class="agent position-1">
+                        <div class="avatar-container">
+                            <img src="avatars/zhang.png" alt="张伟" class="avatar">
+                            <div class="avatar-placeholder">张伟</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">张伟</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-002" class="agent position-2">
+                        <div class="avatar-container">
+                            <img src="avatars/li.png" alt="李娜" class="avatar">
+                            <div class="avatar-placeholder">李娜</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">李娜</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-003" class="agent position-3">
+                        <div class="avatar-container">
+                            <img src="avatars/wang.png" alt="王强" class="avatar">
+                            <div class="avatar-placeholder">王强</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">王强</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-004" class="agent position-4">
+                        <div class="avatar-container">
+                            <img src="avatars/chen.png" alt="陈思" class="avatar">
+                            <div class="avatar-placeholder">陈思</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">陈思</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="agent-005" class="agent position-5">
+                        <div class="avatar-container">
+                            <img src="avatars/zhao.png" alt="赵阳" class="avatar">
+                            <div class="avatar-placeholder">赵阳</div>
+                            <div class="emotion-indicator" data-emotion="0"></div>
+                        </div>
+                        <div class="agent-name">赵阳</div>
+                        <div class="speech-bubble">
+                            <div class="bubble-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="roundtable-info">
+                    <div class="info-text">圆桌对话进行中</div>
+                </div>
+            </div>
+            
+            <!-- 右侧对话历史 -->
+            <div class="history-panel">
+                <div class="panel-header">
+                    <h3>对话历史</h3>
+                    <button id="clear-history" class="btn small">清空</button>
+                </div>
+                <div id="history-content" class="history-content">
+                    <div class="history-placeholder">等待对话开始...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部状态栏 -->
+        <div class="status-bar">
+            <div class="status-text">系统状态: 就绪</div>
+            <div class="api-info">API: http://localhost:8000/api</div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
